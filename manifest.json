@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Vibe Check - Wallet Reputation",
+  "version": "1.0.0",
+  "description": "Instant reputation scores for wallet addresses on Basescan, X, and Warpcast",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://basescan.org/*",
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://warpcast.com/*",
+    "https://vibecheck.base.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://basescan.org/*", "https://x.com/*", "https://twitter.com/*", "https://warpcast.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
